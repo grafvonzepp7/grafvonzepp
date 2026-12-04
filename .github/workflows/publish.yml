@@ -1,0 +1,41 @@
+name: Publish The Style Edit
+
+# Runs every morning. Publishes any Style Edit post whose date has arrived,
+# updates the RSS feed that Pinterest reads, and keeps the repository active
+# so GitHub never switches the schedule off. Free on public repositories.
+on:
+  schedule:
+    - cron: "17 11 * * *"   # about 5:17 AM Central (6:17 AM during daylight time)
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site
+        run: python3 build/build.py
+
+      - name: Monthly keep-alive note
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then date -u +"%Y-%m-%d" > build/last-run.txt; fi
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish today."
+            exit 0
+          fi
+          git commit -m "Publish scheduled Style Edit updates"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request skipped; the push will still trigger a build."
