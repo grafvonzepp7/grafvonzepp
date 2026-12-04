@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>GrafVonZepp | The Style Edit</title>
+  <link>https://grafvonzepp.com/style-edit/</link>
+  <atom:link href="https://grafvonzepp.com/style-edit/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Gold jewelry styling ideas from GrafVonZepp.</description>
+  <language>en-us</language>
+  <lastBuildDate>Fri, 04 Dec 2026 08:00:00 -0600</lastBuildDate>
+  <item>
+    <title>The Statement Cuff Stack</title>
+    <link>https://grafvonzepp.com/style-edit/the-statement-cuff-stack/</link>
+    <guid isPermaLink="true">https://grafvonzepp.com/style-edit/the-statement-cuff-stack/</guid>
+    <pubDate>Fri, 04 Dec 2026 08:00:00 -0600</pubDate>
+    <category>Bracelets</category>
+    <description><![CDATA[<p><img src="https://grafvonzepp.com/assets/pins/the-statement-cuff-stack.jpg" alt="Hammered gold cuff stacked with cutout bangles and a lattice cuff"></p><p>One wide cuff, three sculpted bangles and a lot of attitude.</p>]]></description>
+    <enclosure url="https://grafvonzepp.com/assets/pins/the-statement-cuff-stack.jpg" length="152660" type="image/jpeg"/>
+    <media:content url="https://grafvonzepp.com/assets/pins/the-statement-cuff-stack.jpg" medium="image" type="image/jpeg"/>
+  </item>
+</channel>
+</rss>
