@@ -50,9 +50,10 @@
   <div><h4>Shop</h4><ul><li><a href="https://poshmark.com/closet/elise_boutique?query=18k%20gold%20plated&amp;availability=available" target="_blank" rel="noopener">Shop the Collection</a></li><li><a href="/#collection">Shop by Category</a></li><li><a href="/style-edit/">The Style Edit</a></li></ul></div>
   <div><h4>Follow</h4><ul><li><a href="https://www.pinterest.com/thebeautifulnerd/" target="_blank" rel="noopener">Pinterest</a></li><li><a href="https://www.tiktok.com/@elise_boutique?lang=en" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.instagram.com/elise_boutique_/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@shopeliseboutique" target="_blank" rel="noopener">YouTube</a></li></ul></div>
   <div><h4>Information</h4><ul><li><a href="/#story">Our Story</a></li><li><a href="/contact/">Contact</a></li><li>We Only Ship in the USA</li><li>Purchases are completed on Poshmark</li></ul></div>
-  <div class="small"><span>&copy; 2026 GrafVonZepp</span><span>GRAFVONZEPP.COM</span></div>
+  <div class="small"><span>&copy; <span class="yr">2026</span> GrafVonZepp</span><span>GRAFVONZEPP.COM</span></div>
 </footer>
 <script>
+document.querySelectorAll('.yr').forEach(function(el){el.textContent=new Date().getFullYear();});
 (function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('menu-panel');if(!b)return;
 function set(o){document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
 b.addEventListener('click',function(){set(!document.body.classList.contains('menu-open'));});
