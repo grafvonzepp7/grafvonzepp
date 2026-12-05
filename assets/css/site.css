@@ -317,3 +317,20 @@ body.menu-open .menu-panel { display: flex; }
   /* Our Story lion about 20% smaller */
   .story img { width: 62%; height: auto; }
 }
+
+/* ===== Desktop: centered category text and shopping buttons, clearer clickable text (matches mobile) ===== */
+@media (min-width: 761px) {
+  .cat { text-align: center; }
+  .heroA .ctas { justify-content: center; }
+  .edit .btn, .story .btn, .article .shop .btn, .prose .card .btn { display: block; width: fit-content; margin-left: auto; margin-right: auto; }
+  .btn { font-weight: 500; letter-spacing: .12em; font-size: 13px; }
+  .btn:not(.ghost) { color: #0D0C0B; }
+  .cat span, .edit-card .read, .sec-head a, .article .back { font-weight: 500; color: #CDB383; letter-spacing: .16em; }
+  .ftr li, .ftr a { font-weight: 400; color: #D6CDBF; }
+  .ftr h4 { color: #CDB383; }
+}
+
+/* ===== Mobile: center the copyright line only ===== */
+@media (max-width: 760px) {
+  .ftr .small { align-items: center; text-align: center; }
+}
