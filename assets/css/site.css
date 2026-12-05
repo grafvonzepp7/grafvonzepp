@@ -321,7 +321,7 @@ body.menu-open .menu-panel { display: flex; }
 /* ===== Desktop: centered category text and shopping buttons, clearer clickable text (matches mobile) ===== */
 @media (min-width: 761px) {
   .cat { text-align: center; }
-  .heroA .ctas { justify-content: center; }
+  .edit > div:last-child { width: fit-content; }
   .edit .btn, .story .btn, .article .shop .btn, .prose .card .btn { display: block; width: fit-content; margin-left: auto; margin-right: auto; }
   .btn { font-weight: 500; letter-spacing: .12em; font-size: 13px; }
   .btn:not(.ghost) { color: #0D0C0B; }
