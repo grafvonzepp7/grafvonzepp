@@ -176,13 +176,18 @@ def shop_btn(label="Shop the Collection", cls="btn"):
     return f'<a class="{cls}" href="{e(SHOP_URL)}" target="_blank" rel="noopener">{label}</a>'
 
 
+def grid_class(posts):
+    """Layout for Style Edit grids: one feature, two side by side, or three columns."""
+    return {0: "edits-1", 1: "edits-1", 2: "edits-2"}.get(len(posts), "edits-3")
+
+
 def edit_cards(posts):
     out = []
     for p in posts:
         out.append(f"""<a class="edit-card" href="{p['url']}">
   <div class="frame"><img src="/assets/img/{p['image']}" alt="{e(p['alt'])}" loading="lazy"></div>
-  <div class="meta">{CAT_LABEL.get(p['category'], 'Style')} &middot; {nice_date(p['date'])}</div>
-  <h3>{e(p['title'])}</h3><p>{e(p['dek'])}</p></a>""")
+  <div class="txt"><div class="meta">{CAT_LABEL.get(p['category'], 'Style')} &middot; {nice_date(p['date'])}</div>
+  <h3>{e(p['title'])}</h3><p>{e(p['dek'])}</p><span class="read">Read the edit &rarr;</span></div></a>""")
     return "\n".join(out)
 
 
@@ -196,7 +201,7 @@ def page_home(published):
     edit_sec = "" if not latest else f"""
 <section class="sec alt">
   <div class="sec-head"><div><span class="eyebrow">Inspiration</span><h2>The Style Edit</h2></div><a href="/style-edit/">View all</a></div>
-  <div class="edits">{edit_cards(latest)}</div>
+  <div class="edits {grid_class(latest)}">{edit_cards(latest)}</div>
 </section>"""
     org = f'<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"{SITE_NAME}","url":"{SITE_URL}","logo":"{SITE_URL}/assets/img/icon-512.png","sameAs":[{",".join(chr(34)+u+chr(34) for _, u in SOCIAL)}]}}</script>\n'
     return head(f"{SITE_NAME} | 18K Gold-Plated Statement Jewelry",
@@ -242,7 +247,7 @@ def page_edit_index(published):
                 "/style-edit/") + header("edit") + f"""<main id="main">
 <section class="page-head"><span class="eyebrow">Inspiration</span><h1>The <em>Style</em> Edit</h1>
 <p>Bracelet stacks, statement rings, layering ideas and seasonal inspiration, all featuring our gold-plated jewelry.</p></section>
-<section class="sec"><div class="edits">{body}</div></section>
+<section class="sec"><div class="edits {grid_class(published)}">{body}</div></section>
 </main>
 """ + footer()
 
@@ -252,7 +257,7 @@ def page_post(p, published):
     others.sort(key=lambda x: (x["category"] != p["category"]))
     more = others[:3]
     paras = "".join(f"<p>{e(t)}</p>" for t in p["paras"])
-    more_sec = "" if not more else f"""<section class="sec alt"><div class="sec-head"><div><span class="eyebrow">Keep Exploring</span><h2>More from The Style Edit</h2></div><a href="/style-edit/">View all</a></div><div class="edits">{edit_cards(more)}</div></section>"""
+    more_sec = "" if not more else f"""<section class="sec alt"><div class="sec-head"><div><span class="eyebrow">Keep Exploring</span><h2>More from The Style Edit</h2></div><a href="/style-edit/">View all</a></div><div class="edits {grid_class(more)}">{edit_cards(more)}</div></section>"""
     ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
         "datePublished": p["date"].isoformat(), "image": SITE_URL + "/assets/img/" + p["image"],
@@ -277,11 +282,15 @@ def page_post(p, published):
 
 def page_contact():
     if TALLY_URL:
-        embed = TALLY_URL.replace("/r/", "/embed/") + "?hideTitle=1&transparentBackground=1&dynamicHeight=1"
-        form = (f'<div class="tally-wrap"><iframe data-tally-src="{e(embed)}" src="{e(embed)}" width="100%" height="420" '
-                f'frameborder="0" marginheight="0" marginwidth="0" title="GrafVonZepp contact form" loading="lazy"></iframe></div>'
+        embed = TALLY_URL.replace("/r/", "/embed/") + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        loader = ('<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():'
+                  'd.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};'
+                  'if("undefined"!=typeof Tally)v();else if(d.querySelector(\'script[src="\'+w+\'"]\')==null){var s=d.createElement("script");'
+                  's.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s);}</script>')
+        form = (f'<div class="tally-wrap"><iframe data-tally-src="{e(embed)}" loading="lazy" width="100%" height="520" '
+                f'frameborder="0" marginheight="0" marginwidth="0" title="GrafVonZepp contact form"></iframe></div>'
                 f'<p class="form-alt">Form not loading? <a href="{e(TALLY_URL)}" target="_blank" rel="noopener">Open the contact form</a>.</p>'
-                '<script async src="https://tally.so/widgets/embed.js"></script>')
+                + loader)
     else:
         form = "<p>Our contact form is coming soon.</p>"
     return head("Contact", "Contact GrafVonZepp with questions about our gold-plated jewelry.", "/contact/") + header("contact") + f"""<main id="main">
