@@ -38,17 +38,23 @@ CATEGORIES = [  # name, photo (all link to SHOP_URL)
     ("Earrings", "earrings-sunburst.jpg"),
     ("Anklets", "anklets-charms.jpg"),
 ]
-# Verified product points only.
-POINTS = [
-    ("Durable Craftsmanship", "Titanium steel for long-lasting wear"),
-    ("18K Gold Plating", "Radiant, rich finish"),
-    ("Designed for Everyday Elegance", "Without the price tag"),
-    ("Ships in the USA", "We only ship within the United States"),
+# "The GrafVonZepp Difference" (wording from the original website).
+# All five claims confirmed by the owner (Dec 4 2026). Do not change without her approval.
+ICONS = {
+    "shield": '<path d="M24 5 39 11v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/>',
+    "layers": '<path d="M24 8 41 16 24 24 7 16z"/><path d="M7 23l17 8 17-8"/><path d="M7 30l17 8 17-8"/>',
+    "drop": '<path d="M24 6C24 6 12 20 12 29a12 12 0 0 0 24 0C36 20 24 6 24 6z"/><path d="M18 30a6 6 0 0 0 6 6"/>',
+    "leaf": '<path d="M10 38C10 20 22 9 40 8c0 19-11 30-28 30z"/><path d="M10 38 28 20"/>',
+    "sparkle": '<path d="M24 6c1 10 4 13 14 14-10 1-13 4-14 14-1-10-4-13-14-14 10-1 13-4 14-14z"/><path d="M37 32c.4 3 1.3 4 4 4.3-2.7.3-3.6 1.3-4 4-.4-2.7-1.3-3.7-4-4 2.7-.3 3.6-1.3 4-4.3z"/>',
+}
+DIFFERENCE = [  # icon, title, description, pending confirmation
+    ("shield", "Durable Craftsmanship", "Titanium steel for long-lasting wear", False),
+    ("layers", "Triple-Layer 18K Gold Plating", "Radiant, rich finish", False),
+    ("drop", "Waterproof & Non-Tarnishing", "Resists fading or rust", False),  # confirmed by owner Dec 4 2026
+    ("leaf", "Hypoallergenic", "Gentle on sensitive skin", False),
+    ("sparkle", "Designed for Everyday Elegance", "Without the price tag", False),
 ]
-# Waiting for owner confirmation. Move into POINTS only once verified:
-#   ("Triple-Layer 18K Gold Plating", "Radiant, rich finish")
-#   ("Waterproof & Non-Tarnishing", "Resists fading or rust")
-#   ("Hypoallergenic", "Gentle on sensitive skin")
+SHOW_PENDING = False  # set True only after the owner confirms the pending claims
 BRAND_STORY = ("At GrafVonZepp, we believe timeless style should be accessible to all. "
                "Our gold-plated jewelry pieces are designed to elevate your everyday look, "
                "combining beautiful details with effortless elegance. Discover jewelry that "
@@ -158,9 +164,10 @@ def footer():
   <div><h4>Shop</h4><ul><li><a href="{e(SHOP_URL)}"{ext}>Shop the Collection</a></li><li><a href="/#collection">Shop by Category</a></li><li><a href="/style-edit/">The Style Edit</a></li></ul></div>
   <div><h4>Follow</h4><ul>{soc}</ul></div>
   <div><h4>Information</h4><ul><li><a href="/#story">Our Story</a></li><li><a href="/contact/">Contact</a></li><li>We Only Ship in the USA</li><li>Purchases are completed on Poshmark</li></ul></div>
-  <div class="small"><span>&copy; {year} {SITE_NAME}</span><span>GRAFVONZEPP.COM</span></div>
+  <div class="small"><span>&copy; <span class="yr">{year}</span> {SITE_NAME}</span><span>GRAFVONZEPP.COM</span></div>
 </footer>
 <script>
+document.querySelectorAll('.yr').forEach(function(el){{el.textContent=new Date().getFullYear();}});
 (function(){{var b=document.querySelector('.menu-btn'),p=document.getElementById('menu-panel');if(!b)return;
 function set(o){{document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}}
 b.addEventListener('click',function(){{set(!document.body.classList.contains('menu-open'));}});
@@ -196,7 +203,10 @@ def page_home(published):
     cats = "".join(
         f'<a class="cat" href="{e(SHOP_URL)}" target="_blank" rel="noopener"><div class="frame"><img src="/assets/img/{img}" alt="{n}" loading="lazy"></div><h3>{n}</h3><span>Shop now</span></a>'
         for n, img in CATEGORIES)
-    points = "".join(f"<div><b>{e(t)}</b><span>{e(d)}</span></div>" for t, d in POINTS)
+    shown = [d for d in DIFFERENCE if SHOW_PENDING or not d[3]]
+    diff = "".join(
+        f'<div class="diff-item"><svg viewBox="0 0 48 48" aria-hidden="true">{ICONS[i]}</svg><h3>{e(t)}</h3><p>{e(d)}</p></div>'
+        for i, t, d, _ in shown)
     latest = published[:3]
     edit_sec = "" if not latest else f"""
 <section class="sec alt">
@@ -215,6 +225,11 @@ def page_home(published):
     <div class="ctas">{shop_btn('Discover the Collection')}</div>
   </div>
   <div class="pic"><img src="/assets/img/bracelets-cuff-stack.jpg" alt="Stacked gold cuff and bangle bracelets" width="1080" height="1080"></div>
+</section>
+<section class="difference" aria-labelledby="diff-title">
+  <span class="eyebrow">Why Choose Us</span>
+  <h2 id="diff-title">The <em>GrafVonZepp</em> Difference</h2>
+  <div class="diff-grid diff-{len(shown)}">{diff}</div>
 </section>
 <section class="sec alt" id="collection">
   <div class="sec-head"><div><span class="eyebrow">The Collection</span><h2>Shop by Category</h2></div>{shop_btn('View all', 'view-all')}</div>
@@ -235,7 +250,6 @@ def page_home(published):
     <p>{e(BRAND_STORY)}</p>
     {shop_btn('Shop Now')}</div>
   </div>
-  <div class="points">{points}</div>
 </section>
 </main>
 """ + footer()
