@@ -223,3 +223,26 @@ body.menu-open .menu-panel { display: flex; }
 .prose .form-alt { font-size: 13px; color: #8f8678; margin: 12px 0 0; }
 .prose .form-alt a { color: var(--gold); text-decoration: underline; }
 @media (max-width: 760px) { .tally-wrap { padding: 16px 14px 4px; } }
+
+/* ===== Style Edit grid adapts to how many articles are published ===== */
+.edit-card .read { display: none; }
+.edits.edits-2 { grid-template-columns: repeat(2, 1fr); }
+.edits.edits-1 { grid-template-columns: 1fr; max-width: 1080px; margin: 0 auto; }
+.edits-1 .edit-card { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.edits-1 .edit-card .meta { margin-top: 0; }
+.edits-1 .edit-card h3 { font-size: 46px; line-height: 1.08; margin-bottom: 18px; }
+.edits-1 .edit-card p { font-size: 17px; line-height: 1.75; max-width: 26em; }
+.edits-1 .edit-card .read { display: inline-block; margin-top: 30px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 6px; }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .edits-1 .edit-card { gap: 40px; }
+  .edits-1 .edit-card h3 { font-size: 36px; }
+}
+@media (max-width: 760px) {
+  .edits.edits-2, .edits.edits-3 { grid-template-columns: 1fr; }
+  .edits-1 .edit-card { grid-template-columns: 1fr; gap: 0; }
+  .edits-1 .edit-card .meta { margin-top: 18px; }
+  .edits-1 .edit-card h3 { font-size: 30px; }
+  .edits-1 .edit-card .read { margin-top: 18px; }
+}
+/* Tally form: let the form set its own height */
+.tally-wrap iframe { min-height: 0; }
